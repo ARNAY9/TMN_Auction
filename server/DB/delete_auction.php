@@ -4,6 +4,7 @@
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 include("../server.php");
+include_once __DIR__ . "/image_helper.php";
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -67,9 +68,8 @@ if (!empty($data['Images_Path'])) {
 }
 
 foreach ($images as $img) {
-    $path = "../../" . ltrim($img, '/');
-    if (is_file($path)) {
-        @unlink($path);
+    if (is_string($img)) {
+        delete_uploaded_image($img);
     }
 }
 

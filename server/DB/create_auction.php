@@ -4,6 +4,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 include("../server.php");
 include_once __DIR__ . "/notifications_helper.php";
+include_once __DIR__ . "/image_helper.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -75,20 +76,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $upload_dir = '../../assets/uploads/';
-        if (!is_dir($upload_dir)) {
-            mkdir($upload_dir, 0777, true);
-        }
-
+        // ตรวจทุกไฟล์ให้ผ่านก่อน แล้วค่อยบันทึก
+        $image_exts = [];
         for ($i = 0; $i < $total_files; $i++) {
             if ($_FILES['images']['error'][$i] !== UPLOAD_ERR_OK) {
                 continue;
             }
 
-            $tmp_name  = $_FILES['images']['tmp_name'][$i];
-            $orig_name = basename($_FILES['images']['name'][$i]);
+            $ext = safe_image_ext($_FILES['images']['tmp_name'][$i], $_FILES['images']['name'][$i]);
+            if ($ext === null) {
+                $_SESSION['errors'] = ["อัปโหลดได้เฉพาะไฟล์รูปภาพ (jpg, jpeg, png, gif, webp, avif)"];
+                header("Location: ../../page/New-Auction.php");
+                exit;
+            }
+            $image_exts[$i] = $ext;
+        }
 
-            $filename = time() . '_' . rand(1000, 9999) . '_' . $orig_name;
+        $upload_dir = '../../assets/uploads/';
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0777, true);
+        }
+
+        foreach ($image_exts as $i => $ext) {
+            $tmp_name = $_FILES['images']['tmp_name'][$i];
+
+            // ตั้งชื่อใหม่เสมอ ไม่ใช้ชื่อไฟล์จากผู้ใช้
+            $filename = uniqid('auc_', true) . '.' . $ext;
             $target   = $upload_dir . $filename;
 
             if (move_uploaded_file($tmp_name, $target)) {

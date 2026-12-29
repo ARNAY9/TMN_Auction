@@ -4,6 +4,7 @@
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 include("../server.php");
+include_once __DIR__ . "/image_helper.php";
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -155,6 +156,12 @@ if (empty($errors)) {
         ? $_POST['delete_images']
         : [];
 
+    // รับเฉพาะรูปที่เป็นของประมูลนี้จริง ไม่เชื่อชื่อไฟล์ที่ส่งมาจากฟอร์ม
+    $current_images = json_decode($data['Images_Path'] ?? '', true);
+    $current_images = is_array($current_images) ? array_filter($current_images, 'is_string') : [];
+    $existing_images = array_values(array_intersect($current_images, array_filter($existing_images, 'is_string')));
+    $delete_images   = array_values(array_intersect($current_images, array_filter($delete_images, 'is_string')));
+
     foreach ($existing_images as $img) {
         if (!in_array($img, $delete_images, true)) {
             $final_images[] = $img;
@@ -163,10 +170,7 @@ if (empty($errors)) {
 
     // 2) ลบไฟล์รูปที่ user เลือกลบจริง ๆ
     foreach ($delete_images as $del) {
-        $filePath = "../../" . ltrim($del, '/');
-        if (file_exists($filePath) && is_file($filePath)) {
-            @unlink($filePath);
-        }
+        delete_uploaded_image($del);
     }
 
     // 3) อัปโหลดรูปใหม่
@@ -189,8 +193,8 @@ if (empty($errors)) {
             $tmp_name = $files['tmp_name'][$i];
             $name     = basename($files['name'][$i]);
 
-            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-            if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+            $ext = safe_image_ext($tmp_name, $name);
+            if ($ext === null) {
                 continue;
             }
 
