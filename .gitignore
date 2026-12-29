@@ -1,0 +1,7 @@
+# รหัสผ่านฐานข้อมูล
+server/config.php
+
+# รูปที่ผู้ใช้อัปโหลด
+assets/uploads/**
+!assets/uploads/**/
+!.gitkeep

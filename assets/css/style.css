@@ -1,0 +1,2196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    background: #0b0c10;
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+header {
+    height: auto;
+    background: #0f1117;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+header nav {
+    border-bottom: 1px solid #232635;
+}
+
+header nav .nav-wrapper {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+header nav .logo a {
+    color: #6ee7ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+header nav .menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-profile a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #444;
+}
+
+/* แจ้งเตือน */
+.nav-notification .notif-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.icon-bell {
+    font-size: 20px;
+}
+
+.notif-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #ff3b3b;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 6px;
+    font-size: 10px;
+    line-height: 16px;
+    min-width: 16px;
+    text-align: center;
+}
+
+header nav .menu li {
+    margin-left: 20px;
+}
+
+.c {
+    color: #6ee7ff;
+    text-decoration: none;
+}
+
+@media screen and (min-width: 768px) {
+    .humburger {
+        display: none;
+    }
+}
+
+/* MAIN (index) */
+.main {
+    background: #0b0c10;
+}
+
+.main .container {
+    padding: 24px;
+}
+
+.show-1 {
+    padding: 36px;
+    background: linear-gradient(135deg,#0f151e,#151d2b);
+    border: 1px solid #232635;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+
+.show-1 h1 {
+    color: #ffffff;
+}
+
+.show-1 p {
+    color: #ffffff;
+    margin: 20px 0;
+}
+
+.show-1-action {
+    margin-top: 5px;
+}
+
+.show-1-action .btn-view-all {
+    background: #6ee7ff;
+    padding: 10px 10px;
+    border-radius: 10px;
+    margin-right: 24px;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.show-1-action .btn-auction {
+    background: linear-gradient(135deg,#0f151e,#151d2b);
+    border: 1px solid #6ee7ff;
+    padding: 10px 10px;
+    border-radius: 10px;
+    margin-right: 24px;
+    color: #6ee7ff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.main h2 {
+    color: white;
+    margin: 30px 0;
+}
+
+/* Items card (index) */
+.items .items-listed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 400px));
+    gap: 16px;
+}
+
+.items .card {
+    position: relative;
+    background: radial-gradient(circle at top left, #0f172a 0, #020617 45%, #020617 100%);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 18px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out,
+        background 0.18s ease-out,
+        filter 0.18s ease-out;
+}
+
+/* เส้นกรอบเรืองแสงเวลา hover */
+.items .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #38bdf8, transparent, #22c55e);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+/* hover ให้เด้งนิด ๆ + แสง */
+.items .card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
+    border-color: #38bdf8;
+    filter: brightness(1.03);
+}
+
+.items .card:hover::before {
+    opacity: 0.75;
+}
+
+
+.items .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #0e1018;
+}
+
+.items .card .p {
+    padding: 12px;
+}
+
+.items .card .p h3 {
+    font-size: 1.17rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.items .card .p h3 a {
+    color: #6ee7ff;
+    text-decoration: none;
+}
+
+.items .card .p .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #353a50;
+    color: #c6ccda;
+}
+
+.badge-open {
+    border-color: #4ade80;
+    color: #bbf7d0;
+}
+
+.badge-closed {
+    border-color: #f97373;
+    color: #fecaca;
+}
+
+.timer {
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.muted {
+    color: #a8b0be;
+    font-size: 14px;
+}
+
+.price {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ok {
+    color: #6bff9d;
+    font-weight: 500;
+}
+
+/* NEW-AUCTION */
+.new-auction {
+    background: #0b0c10;
+    min-height: 800px;
+    display: flex;
+    color: white;
+}
+
+.new-auction .container {
+    padding: 24px;
+}
+
+.new-auction .title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+}
+
+.new-auction .add-img {
+    padding: 26px;
+    background: linear-gradient(135deg,#0f151e,#151d2b);
+    border: 1px solid #232635;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    width: 600px;
+    max-width: 100%;
+}
+
+.new-auction .items-add {
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    width: 100%;
+    height: 350px;
+    background: #ffffff;
+    border: 1px solid #232635;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.new-auction .items-add .img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+}
+
+/* ไอคอน + ข้อความในกล่องอัปโหลด */
+.placeholder-icon {
+    background-image: url("../img/AddPicture.jpg");
+    background-size: 328px auto;
+    background-position: -63px -71px;
+    background-repeat: no-repeat;
+    width: 200px;
+    height: 200px;
+}
+
+.placeholder-text{
+    color: black;
+    text-align: center;
+    margin-top: -30px;  
+}
+
+#preview-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.new-auction .input-group {
+    margin-top: 15px;
+}
+
+.new-auction .input-group label {
+    display: block;
+    margin: 5px 0;
+}
+
+.new-auction .input-group input,
+.new-auction .input-group textarea,
+.new-auction .input-group select {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 5px;
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    /* ให้ขอบ/เงานุ่มๆ */
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    outline: none;
+    transition: 
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        transform 0.1s ease;
+}
+
+/* โฟกัสแล้วให้เด่นชัดขึ้น */
+.new-auction .input-group input:focus,
+.new-auction .input-group textarea:focus,
+.new-auction .input-group select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+    background: #111827;
+    transform: translateY(-1px);
+}
+
+/* placeholder สีเทาให้อ่านง่าย */
+.new-auction .input-group input::placeholder,
+.new-auction .input-group textarea::placeholder {
+    color: #6b7280;
+}
+
+/* textarea ไม่ให้ยืดแนวนอน */
+.new-auction .input-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* select ให้ cursor เป็น pointer และจัด option ให้โอเคบน dark mode */
+.new-auction .input-group select {
+    cursor: pointer;
+    appearance: none;
+}
+
+/* ถ้ามี option มืดๆ */
+.new-auction .input-group select option {
+    background: #0f1117;
+    color: #ffffff;
+}
+
+/* disabled state */
+.new-auction .input-group input:disabled,
+.new-auction .input-group textarea:disabled,
+.new-auction .input-group select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.new-auction .input-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+
+.new-auction .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.new-auction .btn-form {
+    margin-top: 25px;
+    display: inline-block;
+    background: #6ee7ff;
+    color: #001018;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* AUCTIONS PAGE */
+.auctions {
+    background: #0b0c10;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+.auctions .container {
+    padding: 24px;
+}
+
+.auctions .nav-search {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.auctions .nav-search input,
+.auctions .nav-search .Status {
+    flex: 1;
+    min-width: 200px;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #a8b0be;
+    padding: 10px;
+    margin: 20px 10px 0 0;
+}
+
+.auctions .nav-search .Status {
+    max-width: 200px;
+    color: #ffffff;
+}
+
+.auctions .nav-search .btn-search {
+    width: 100px;
+    background: #6ee7ff;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #000000;
+    padding: 10px;
+    margin: 20px 0 0 0;
+    cursor: pointer;
+}
+
+/* ===== AUCTIONS LIST – CARD STYLE เท่ ๆ ===== */
+
+.list-auction {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* การ์ดแต่ละรายการ */
+.list-auction .items-auction {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-height: 190px;
+
+    background: radial-gradient(circle at top left, #090d15 0, #000002 45%, #02040f 100%);
+    border: 1px solid rgba(35, 38, 53, 0.9);
+    border-radius: 16px;
+    color: #e5e7eb;
+
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: minmax(200px, 260px) 2fr minmax(190px, 1.4fr);
+    gap: 12px;
+
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out,
+        background 0.18s ease-out,
+        filter 0.18s ease-out;
+}
+
+/* เส้นเรืองแสงเบา ๆ รอบการ์ด */
+.list-auction .items-auction::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, #38bdf8, transparent, #22c55e);
+    transition: opacity 0.18s ease-out;
+}
+
+/* Hover effect */
+.list-auction .items-auction:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
+    border-color: #38bdf8;
+    filter: brightness(1.03);
+}
+
+.list-auction .items-auction:hover::before {
+    opacity: 0.8;
+}
+
+/* ปรับ layout สำหรับจอเล็ก */
+@media (max-width: 900px) {
+    .list-auction .items-auction {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* กล่องรูป */
+.auction-img {
+    background: #020617;
+    border: 1px solid #232635;
+    border-radius: 14px;
+    width: 100%;
+    max-height: 260px;
+    overflow: hidden;
+}
+
+.auction-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ฝั่งรายละเอียด */
+.auction-grid {
+    display: flex;
+    flex-direction: column;
+    margin: 4px;
+}
+
+.auction-grid h3 {
+    margin: 6px 0 8px;
+    color: #e0f2fe;
+    font-size: 1.05rem;
+}
+
+.auction-grid p {
+    font-size: 0.9rem;
+}
+
+.auction-grid .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+/* ฝั่งข้อมูลราคา/สถานะ (คอลัมน์ขวา) */
+.auction-meta {
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+/* ให้ badge ดูเด่นขึ้นนิดหน่อย */
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #353a50;
+    color: #cbd5f5;
+    background: rgba(15, 23, 42, 0.85);
+}
+
+/* สีแต่ละสถานะ */
+.badge-open {
+    border-color: #4ade80;
+    color: #bbf7d0;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+}
+
+.badge-closed {
+    border-color: #f97373;
+    color: #fecaca;
+}
+
+.badge-scheduled {
+    border-color: #38bdf8;
+    color: #bae6fd;
+}
+
+/* timer */
+.timer {
+    font-variant-numeric: tabular-nums;
+    color: #f9fafb;
+    font-size: 0.9rem;
+}
+
+/* เน้นราคาหน่อย */
+.price {
+    font-weight: 700;
+    color: #e5f4ff;
+}
+
+.ok {
+    color: #6bff9d;
+    font-weight: 600;
+}
+
+
+/* LOGIN */
+.login {
+    background: #0b0c10;
+    height: 800px;
+    display: flex;
+    color: white;
+}
+
+.login .container {
+    padding: 24px;
+}
+
+.login-title {
+    display: flex;
+    justify-content: center;
+    margin: 30px;
+}
+
+.form-login {
+    width: 400px;
+    max-width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #a8b0be;
+    padding: 10px;
+    margin: 20px auto;
+}
+
+.form-login .input-list {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.form-login .input-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+}
+
+.form-login .input-group input {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 5px;
+    color: #ffffff;
+}
+
+.btn-login {
+    width: 100%;
+    background: #6ee7ff;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #ffffff;
+    height: 35px;
+    cursor: pointer;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.Login-Grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.Login-Grid a {
+    color: #c6ccda;
+    text-decoration: none;
+    margin-left: 8px;
+}
+
+
+.register .container {
+    padding: 24px;
+}
+
+.register-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px;
+}
+
+.register-form {
+    max-width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #a8b0be;
+    padding: 10px;
+    margin: 20px auto;
+}
+
+.register-form .form-list {
+    margin: 20px;
+}
+
+.register-form .input-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.register-form .input-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+}
+
+.register-form .input-group input {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 5px;
+    color: #ffffff;
+}
+
+.btn-register {
+    width: 100%;
+    background: #6ee7ff;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #ffffff;
+    height: 35px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.register-form p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.register-form p a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* ERROR BOX */
+.error {
+    background: #2b1215;
+    border: 1px solid #f97373;
+    color: #fecaca;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+
+/* View_Auction  */
+.product{
+    padding: 20px;
+}
+
+.product h1 {
+    color: #6ee7ff;
+    margin-bottom: 5px;
+}
+
+.view-border{
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+}
+
+.view-wrapper {
+    margin: 20px;
+}
+
+.product-gallery {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.product-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #232635;
+}
+
+.description-border{
+    color: white;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.view-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.info-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.info {
+    background: #11131a;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #232635;
+    color: white;
+}
+
+.info p {
+    margin-bottom: 8px;
+}
+
+.right-shift{
+    text-align: right;
+}
+
+.price-group{
+    color: #6ee7ff;
+    margin-top: 20px;
+}
+
+.price-group h2{
+    margin-bottom: 10px;
+}
+
+.auction_bid{
+    margin: 30px 0;
+    text-align: center;
+}
+
+.auction_bid h1{
+    margin: 10px 0;
+}
+
+.input-bid {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 5px;
+    color: #ffffff;
+}
+
+.input-bid-btn{
+    margin: 10px 0;
+    width: 100%;
+    background: #6ee7ff;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    color: #ffffff;
+    height: 35px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.buy_now{
+    margin: 10px 0;
+    color: #6bff9d;
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.buy_now h3 {
+    align-content: center; 
+    margin-right: 10px;
+}
+
+.btn-buy_now{
+    background: #6bff9d ;
+    color: #000;
+    padding:8px ;
+    border: 1px solid #000;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Profile */
+.profile-card {
+    background: #0f1117;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #232635;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.title-profile{
+    margin: 40px 0 20px 10px;
+    color: #6ee7ff;
+    
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.wallet-box {
+    min-width: 400px;
+    margin: 20px 0;
+    background: #11131a;
+    padding: 20px 20px 30px ;
+    border-radius: 12px;
+    border : 1px solid #232635 ;
+    
+}
+
+.wallet-amount {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.topup-input {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 10px;
+    color: white;
+}
+
+.btn-topup {
+    background: #6ee7ff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: black;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+.history-box{
+    margin: 20px 0;
+}
+
+.history-box h2{
+    margin-bottom: 10px;
+}
+
+.my_auction_box{
+    margin: 20px 0;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse ;
+    margin-bottom: 30px;
+}
+
+.profile-table th,.profile-table td {
+    border-bottom: 1px solid #232635;
+    padding: 10px;
+    text-align: center;
+}
+
+.my-auctions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.auction-card {
+    width: 200px;
+    background: #0f1117;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid #232635;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.auction-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ========== User Dropdown Popup ========== */
+
+.user-profile-menu {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* Popup */
+.user-popup {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 230px;
+    padding: 15px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.25s ease;
+}
+
+/* Hover → แสดง popup */
+.user-profile-menu:hover .user-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+}
+
+.popup-btn {
+    display: block;
+    padding: 8px;
+    margin-top: 10px;
+    text-decoration: none;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #6ee7ff;
+}
+
+.popup-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.logout {
+    color: #ff6e6e !important;
+}
+
+.login-bid-btn ,.login-btn-buy_now{
+    text-decoration: none;
+    padding: 10px;
+    color: white;
+    background: red;
+    border: 1px solid black;
+    border-radius: 12px;
+}
+
+.my_auction_card{
+    display: flex;
+}
+
+/* กล่องรวมทั้งหมด */
+.my_auction_box {
+    margin-top: 24px;
+}
+
+/* grid การ์ดของเรา */
+.my-auction-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 16px 8px 8px;
+}
+
+/* การ์ดแต่ละชิ้น */
+.auction-card-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    background: #020617;              /* ดำอมฟ้า */
+    border-radius: 18px;
+    padding: 10px 10px 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    border: 1px solid rgba(148,163,184,0.35);
+    transition: 
+        transform 0.15s ease-out,
+        box-shadow 0.15s ease-out,
+        border-color 0.15s ease-out,
+        background 0.15s ease-out;
+}
+
+/* hover ให้เด้งนิด ๆ */
+.auction-card-mini:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    border-color: #38bdf8;           /* ฟ้า ๆ */
+    background: #02081b;
+}
+
+/* รูปในการ์ด */
+.auction-card-mini img {
+    width: 100%;
+    aspect-ratio: 4 / 3;             /* ให้สัดส่วนเท่ากันทุกใบ */
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 6px;
+}
+
+/* ชื่อสินค้า */
+.auction-title-mini {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f9fafb;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    /* ตัดชื่อยาว ๆ ให้ขึ้น … สวย ๆ */
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== PROFILE / MY AUCTIONS – ฉบับเท่ ๆ ===== */
+
+/* กล่องหัวข้อในโปรไฟล์ */
+.my_auction_box {
+    margin: 32px 0 12px;
+}
+
+.my_auction_box h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #e5f4ff;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+}
+
+/* เส้นเรือง ๆ ใต้หัวข้อ */
+.my_auction_box h2::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6ee7ff, #38bdf8, transparent);
+}
+
+/* GRID การ์ด */
+.my-auction-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+    padding: 18px 4px 4px;
+}
+
+/* การ์ดแต่ละชิ้น */
+.auction-card-mini {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+
+    background: radial-gradient(circle at top left, #0f172a 0, #020617 45%, #020617 100%);
+    border-radius: 18px;
+    padding: 10px 10px 14px;
+
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out,
+        background 0.18s ease-out,
+        filter 0.18s ease-out;
+}
+
+/* เส้นกรอบเรืองแสงเบา ๆ */
+.auction-card-mini::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, #38bdf8, transparent, #22c55e);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+/* hover effect */
+.auction-card-mini:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
+    border-color: #38bdf8;
+    filter: brightness(1.03);
+}
+
+.auction-card-mini:hover::before {
+    opacity: 0.7;
+}
+
+/* รูปสินค้า */
+.auction-card-mini img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 8px;
+}
+
+/* ชื่อสินค้า */
+.auction-title-mini {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f9fafb;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* แคปชันเล็ก ๆ ใต้ชื่อ (ถ้าอยากใช้ในอนาคต) */
+.auction-sub-mini {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+/* ===== แกลเลอรีบนหน้า View (แบบแถวเดียวเลื่อนได้) ===== */
+.product-gallery {
+    display: flex;
+    flex-wrap: nowrap;           /* บังคับเป็นแถวเดียว */
+    gap: 16px;
+    margin-bottom: 24px;
+    overflow-x: auto;            /* ถ้ารูปเยอะให้เลื่อนแนวนอน */
+    padding: 8px 4px 12px;
+    scroll-snap-type: x mandatory;
+}
+
+/* รูปแต่ละใบ */
+.product-img {
+    flex: 0 0 min(260px, 45vw);  /* มือถือกิน ~ครึ่งจอ / max 260px */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #111827;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.7);
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out;
+}
+
+.product-img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.8);
+    border-color: #38bdf8;
+}
+
+/* จอใหญ่ให้มันเฉลี่ย 4 ใบในแถว (เหมือนรูปที่ส่งมา) */
+@media (min-width: 1024px) {
+    .product-img {
+        flex: 0 0 calc((100% - 3 * 16px) / 4);  /* 4 ใบ + gap 16px */
+    }
+}
+
+/* ===== LIGHTBOX แบบง่าย ๆ ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;               /* ซ่อนตอนปกติ */
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+}
+
+.lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-inner img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+}
+
+/* ปุ่มปิดมุมขวาบน */
+.lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+}
+.lightbox-close:hover {
+    background: rgba(30,64,175,0.95);
+}
+
+/* ===== แกลเลอรีบนสุด (เลื่อนแนวนอน) ===== */
+.product-gallery.gallery-thumb {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    overflow-x: hidden;
+    padding: 8px 4px 12px;
+    scroll-snap-type: x mandatory;
+    border-radius:12px ;
+}
+
+.product-gallery.gallery-thumb .product-img {
+    flex: 0 0 min(260px, 45vw);  /* มือถือ ~ครึ่งจอ / สูงสุด ~260px */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #111827;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.7);
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out;
+}
+
+.product-gallery.gallery-thumb .product-img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.85);
+    border-color: #38bdf8;
+}
+
+/* จอใหญ่ให้แถวบนโชว์ประมาณ 4 รูป */
+@media (min-width: 1024px) {
+    .product-gallery.gallery-thumb .product-img {
+        flex: 0 0 calc((100% - 3 * 16px) / 4);
+    }
+}
+
+/* ===== LIGHTBOX ===== */
+.hidden {
+    display: none !important;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(2px);
+}
+
+.lightbox-content {
+    position: relative;
+    z-index: 1;
+    max-width: 70vw;
+    max-height: 770vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    width: auto;
+    max-height: 90vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.95);
+}
+
+/* ปุ่มปิด */
+.lightbox-close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    background: rgba(15,23,42,0.95);
+    color: #e5e7eb;
+}
+
+.lightbox-close:hover {
+    background: rgba(30,64,175,0.98);
+}
+
+/* ปุ่มเลื่อนซ้าย/ขวา */
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-prev { left: -50px; }
+.lightbox-next { right: -50px; }
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: rgba(37,99,235,0.95);
+}
+
+.lightbox-image {
+    max-width: min(90vw, 800px);
+    max-height: min(90vh, 600px);
+    object-fit: contain;
+}
+
+.product-gallery-wrap-flex{
+    display: flex;
+    align-items: center;
+}
+
+.btn-prev-left{
+    max-height: 50px;
+    margin-right: 5px;
+    margin-left: -14px;
+    border-radius: 100%;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+.btn-prev-right{
+    max-height: 50px;
+    margin-right: -14px;
+    margin-left: 5px;
+    border-radius: 100%;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+/* ซ่อนปุ่มเลื่อนเวลาไม่จำเป็นต้องใช้ */
+.gallery-arrow.hidden-arrow {
+    display: none;
+}
+
+.input-product {
+    margin-bottom: -50px;
+}
+
+.date-input,
+.time-input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #27272f;
+    background-color: #020617;   /* ดำอมน้ำเงิน */
+    color: #f9fafb;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.date-input::placeholder,
+.time-input::placeholder {
+    color: #6b7280;
+}
+
+.date-input:focus,
+.time-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 1px #0ea5e9;
+    background-color: #020617;
+}
+
+.btn-edit-auction {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #facc15;
+    background-color: #1f2937;
+    color: #facc15;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-edit-auction:hover {
+    background-color: #facc15;
+    color: #111827;
+    transform: translateY(-1px);
+}
+
+.btn-delete-auction {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #ef4444;
+    background-color: #111827;
+    color: #fecaca;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color .2s, color .2s, transform .1s;
+}
+
+.btn-delete-auction:hover {
+    background-color: #ef4444;
+    color: #111827;
+    transform: translateY(-1px);
+}
+
+.description-max {
+    max-height: 300px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.profile-avatar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+.profile-upload-form input[type="file"] {
+    margin-bottom: 8px;
+}
+
+.btn-profile-upload {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-profile-upload:hover {
+    opacity: 0.9;
+}
+
+.profile-avatar-text {
+    margin: 0 0 4px 0;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.profile-card .card {
+    display: flex;
+    flex-wrap: wrap;          /* จอเล็กให้มันลงบรรทัดใหม่ได้ */
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.card-profile {
+    flex: 1 1 50%;            /* กินครึ่งหนึ่ง */
+    min-width: 260px;
+}
+
+.notifications .title-profile {
+    margin-bottom: 20px;
+}
+
+.notif-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notif-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #11131a;
+    border: 1px solid #232635;
+}
+
+.notif-item a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-message {
+    font-size: 0.95rem;
+    color: white;
+}
+
+.notif-time {
+    font-size: 0.8rem;
+    color: #999;
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.notif-unread {
+    background: #182033;
+    border-color: #2f4b8a;
+}
+
+.notif-read {
+    opacity: 0.85;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* โปรไฟล์ใน nav */
+.nav-profile {
+    position: relative;
+}
+
+.nav-profile .profile-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.nav-profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #444;
+}
+
+.nav-profile-name {
+    font-weight: 600;
+    color: #6ee7ff;
+}
+
+/* dropdown โปรไฟล์ */
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 120%;
+    min-width: 220px;
+    background: #11131a;
+    border-radius: 12px;
+    border: 1px solid #232635;
+    padding: 10px 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    display: none;
+    z-index: 999;
+}
+
+.nav-profile.open .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown-header {
+    padding: 8px 16px;
+    font-weight: 600;
+    border-bottom: 1px solid #232635;
+    color: #fff;
+}
+
+.profile-wallet {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.profile-wallet strong {
+    font-size: 1.1rem;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.profile-dropdown a:hover {
+    background: #181b24;
+}
+
+.profile-link {
+    color: #6ee7ff;
+}
+
+.profile-logout {
+    color: #ff6b6b;
+}
+
+/* แจ้งเตือนใน nav */
+.nav-notification {
+    position: relative;
+}
+
+.notif-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.icon-bell {
+    font-size: 20px;
+}
+
+.notif-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #ff3b3b;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 6px;
+    font-size: 10px;
+    line-height: 16px;
+    min-width: 16px;
+    text-align: center;
+}
+
+/* popup แจ้งเตือน */
+.notif-dropdown {
+    position: absolute;
+    right: 0;
+    top: 120%;
+    width: 320px;
+    max-height: 420px;
+    background: #11131a;
+    border-radius: 12px;
+    border: 1px solid #232635;
+    padding: 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    display: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.nav-notification.open .notif-dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.notif-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #232635;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #9aa0b6;
+}
+
+.notif-header-count {
+    color: #9aa0b6;
+    font-weight: normal;
+}
+
+.notif-dropdown-body {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 6px 0;
+}
+
+.notif-item {
+    padding: 8px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.9rem;
+    justify-content: space-between;
+}
+
+.notif-item a {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+}
+
+.notif-item:hover {
+    background: #181b24;
+}
+
+.notif-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.notif-unread .notif-dot {
+    background: #2e89ff;
+}
+
+.notif-read .notif-dot {
+    background: transparent;
+}
+
+.notif-text {
+    flex: 1;
+}
+
+.notif-msg {
+    margin-bottom: 2px;
+    color: white;
+}
+
+.notif-time {
+    font-size: 0.75rem;
+    color: #9aa0b6;
+}
+
+.notif-empty {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #9aa0b6;
+}
+
+.notif-see-all {
+    padding: 8px 14px;
+    border-top: 1px solid #232635;
+    font-size: 0.85rem;
+    text-align: center;
+    text-decoration: none;
+    color: #2e89ff;
+    background: #10131c;
+}
+
+.notif-see-all:hover {
+    background: #181b24;
+}
+
+/* =========================
+   Register Page
+   ========================= */
+.register {
+    color: #e5e7eb;
+}
+
+.register .container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.register-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-title h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #f9fafb;
+}
+
+/* กล่องฟอร์มหลัก */
+.register-form {
+    display: flex;
+    justify-content: center;
+}
+
+.register-form .form-list {
+    width: 100%;
+}
+
+/* ฟอร์ม 2 คอลัมน์ */
+.register-form .input-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 คอลัมน์ */
+    column-gap: 24px;
+    row-gap: 18px;
+}
+
+/* กลุ่ม input */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #e5e7eb;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    padding: 10px 12px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    background: #020617;
+}
+
+/* ช่องที่ต้องกินเต็มแถว เช่น ที่อยู่, รูปโปรไฟล์, ปุ่ม, ข้อความด้านล่าง */
+.input-group-full {
+    grid-column: 1 / -1;
+}
+
+/* textarea */
+.input-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* หมายเหตุเล็ก ๆ */
+.muted {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+/* ปุ่มสมัคร */
+.btn-register {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #0b1120;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
+}
+
+.btn-register:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.45);
+    opacity: 0.95;
+}
+
+.btn-register:active {
+    transform: translateY(1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
+}
+
+/* Link ไปหน้า Login */
+.register-form p {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+
+.register-form p a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-form p a:hover {
+    text-decoration: underline;
+}
+
+/* ปรับ file input ให้ดูเข้าชุด */
+.input-group input[type="file"] {
+    padding: 8px 10px;
+    background: rgba(15, 23, 42, 0.9);
+    cursor: pointer;
+}
+
+/* กล่อง errors */
+.errors {
+    margin: 10px auto 0;
+    max-width: 600px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid #f87171;
+    color: #fecaca;
+    font-size: 0.9rem;
+}
+
+.errors ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.errors li + li {
+    margin-top: 3px;
+}
+
+/* Responsive: จอเล็กให้เป็น 1 คอลัมน์ */
+@media (max-width: 768px) {
+    .register {
+        padding: 40px 0;
+    }
+
+    .register-form .input-list {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+    }
+}
+
+.profile-info {
+    margin-top: 10px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: #e5e7eb; /* เทาอ่อนบนพื้นเข้ม */
+}
+
+.profile-info p {
+    margin: 4px 0;
+    line-height: 1.4;
+}
+
+.profile-info strong {
+    color: #fbbf24; /* เหลืองนิด ๆ เน้น label */
+}
+
+.wallet-btn-group{
+    gap: 20px;
+    display: flex;
+}
