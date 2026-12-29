@@ -17,7 +17,7 @@ function js_alert_redirect($msg, $url) {
 
 // เช็คล็อกอินด้วย username (ตามระบบใหม่)
 if (!isset($_SESSION['username'])) {
-    js_alert_redirect("กรุณาเข้าสู่ระบบก่อนซื้อทันที", "../../page/login.php");
+    js_alert_redirect("กรุณาเข้าสู่ระบบก่อนซื้อทันที", "../../page/Login.php");
 }
 
 $username   = $_SESSION['username'];
@@ -94,16 +94,19 @@ if ($u['Wallet'] < $price) {
 }
 
 /* ==========================================
-   คืนเงินให้ user ที่เคยบิดก่อนหน้านี้ทั้งหมด
+   คืนเงินให้ผู้บิดสูงสุดปัจจุบันเท่านั้น
+   (คนที่โดนแซงไปแล้วได้เงินคืนตอนโดนแซงใน bid_action.php)
    ========================================== */
 // bids: Auction_ID, UserName, Bid_Amount
 $bids = mysqli_query($conn, "
     SELECT UserName, Bid_Amount 
     FROM bids 
     WHERE Auction_ID = $auction_id
+    ORDER BY Bid_Amount DESC, Created_at DESC, Bids_ID DESC
+    LIMIT 1
 ");
 
-while ($b = mysqli_fetch_assoc($bids)) {
+if ($b = mysqli_fetch_assoc($bids)) {
     $bid_user   = mysqli_real_escape_string($conn, $b['UserName']);
     $bid_amount = (float)$b['Bid_Amount'];
 

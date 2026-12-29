@@ -28,7 +28,7 @@ if ($auction_id <= 0) {
 }
 
 // ดึงข้อมูลประมูล
-$sql  = "SELECT * FROM Auctions WHERE Auction_ID = $auction_id LIMIT 1";
+$sql  = "SELECT * FROM auctions WHERE Auction_ID = $auction_id LIMIT 1";
 $res  = mysqli_query($conn, $sql);
 $data = mysqli_fetch_assoc($res);
 
@@ -46,7 +46,7 @@ if ($_SESSION['username'] !== $data['Created_BY']) {
 }
 
 // ถ้ามีคนบิดแล้ว ไม่ให้ลบ
-$sql_bids = "SELECT COUNT(*) AS c FROM Bids WHERE Auction_ID = $auction_id";
+$sql_bids = "SELECT COUNT(*) AS c FROM bids WHERE Auction_ID = $auction_id";
 $res_bids = mysqli_query($conn, $sql_bids);
 $row_bids = mysqli_fetch_assoc($res_bids);
 
@@ -74,10 +74,10 @@ foreach ($images as $img) {
 }
 
 // ลบข้อมูลที่เกี่ยวข้อง
-mysqli_query($conn, "DELETE FROM Auction_Winners WHERE Auction_ID = $auction_id");
-mysqli_query($conn, "DELETE FROM Bids            WHERE Auction_ID = $auction_id");
-mysqli_query($conn, "DELETE FROM Auctions        WHERE Auction_ID = $auction_id");
+mysqli_query($conn, "DELETE FROM auction_winners WHERE Auction_ID = $auction_id");
+mysqli_query($conn, "DELETE FROM bids            WHERE Auction_ID = $auction_id");
+mysqli_query($conn, "DELETE FROM auctions        WHERE Auction_ID = $auction_id");
 
 // เสร็จแล้วเด้งกลับหน้าโปรไฟล์
-header("Location: ../../page/Profile.php");
+header("Location: ../../page/profile.php");
 exit;

@@ -14,7 +14,7 @@ function back_to_profile(string $msg): void {
 }
 
 if (!isset($_SESSION['username'])) {
-    header("Location: ../../page/login.php");
+    header("Location: ../../page/Login.php");
     exit;
 }
 

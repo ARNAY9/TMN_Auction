@@ -232,6 +232,14 @@ $result = mysqli_query($conn, $sql);
                                     <?php endif; ?>
                                 </div>
 
+                                <!-- ผู้ชนะ -->
+                                <?php if ($winner): ?>
+                                    <div class="row">
+                                        <span class="muted">ผู้ชนะ</span>
+                                        <span class="ok"><?= htmlspecialchars($winner['UserName']) ?></span>
+                                    </div>
+                                <?php endif; ?>
+
                                 <!-- บิดขั้นต่ำ (แสดงทุกสถานะได้) -->
                                 <div class="row">
                                     <span class="muted">บิดขั้นต่ำ</span>

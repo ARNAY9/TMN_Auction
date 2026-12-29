@@ -10,14 +10,14 @@ if (session_status() === PHP_SESSION_NONE) {
 include("../server.php");
 
 if (!isset($_SESSION['username'])) {
-    header("Location: /auction/page/Login.php");
+    header("Location: /page/Login.php");
     exit;
 }
 
 $username = $_SESSION['username'];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: /auction/page/Profile.php");
+    header("Location: /page/profile.php");
     exit;
 }
 
@@ -26,7 +26,7 @@ if (
     $_FILES['profile_image']['error'] === UPLOAD_ERR_NO_FILE
 ) {
     $_SESSION['profile_msg'] = "กรุณาเลือกรูปโปรไฟล์";
-    header("Location: /auction/page/Profile.php");
+    header("Location: /page/profile.php");
     exit;
 }
 
@@ -34,7 +34,7 @@ $file = $_FILES['profile_image'];
 
 if ($file['error'] !== UPLOAD_ERR_OK) {
     $_SESSION['profile_msg'] = "อัปโหลดไฟล์ไม่สำเร็จ (error code: " . $file['error'] . ")";
-    header("Location: /auction/page/Profile.php");
+    header("Location: /page/profile.php");
     exit;
 }
 
@@ -44,7 +44,7 @@ $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
 
 if (!in_array($ext, $allowedExt)) {
     $_SESSION['profile_msg'] = "อนุญาตเฉพาะไฟล์รูป: jpg, jpeg, png, gif, webp";
-    header("Location: /auction/page/Profile.php");
+    header("Location: /page/profile.php");
     exit;
 }
 
@@ -60,7 +60,7 @@ if ($file['size'] > $maxSize) {
 // $check = @getimagesize($file['tmp_name']);
 // if ($check === false) {
 //     $_SESSION['profile_msg'] = "ไฟล์ต้องเป็นรูปภาพเท่านั้น";
-//     header("Location: /auction/page/Profile.php");
+//     header("Location: /page/profile.php");
 //     exit;
 // }
 
@@ -91,7 +91,7 @@ $dbPath   = "assets/uploads/profile/" . $newName;
 // ----- ย้ายไฟล์จาก tmp ไปโฟลเดอร์จริง ----- //
 if (!move_uploaded_file($file['tmp_name'], $destPath)) {
     $_SESSION['profile_msg'] = "ไม่สามารถบันทึกไฟล์ลงเซิร์ฟเวอร์ได้";
-    header("Location: /auction/page/Profile.php");
+    header("Location: /page/profile.php");
     exit;
 }
 
